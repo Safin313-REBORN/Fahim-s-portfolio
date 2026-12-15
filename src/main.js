@@ -79,18 +79,28 @@ function initEnhancements() {
   // 2. Simple cookie banner
   const cookieBanner = document.getElementById('cookie-banner');
   const cookieAccept = document.getElementById('cookie-accept-btn');
-  let cookieAccepted = false;
+  const cookieDecline = document.getElementById('cookie-decline-btn');
+  let cookieChoice = '';
   try {
-    cookieAccepted = localStorage.getItem('fahim_cookie_ok') === '1';
+    cookieChoice = localStorage.getItem('fahim_cookie_ok') || '';
   } catch {
-    cookieAccepted = false;
+    cookieChoice = '';
   }
-  if (cookieBanner && !cookieAccepted) {
+  if (cookieBanner && !cookieChoice) {
     cookieBanner.hidden = false;
     cookieAccept?.addEventListener('click', () => {
       cookieBanner.hidden = true;
       try {
         localStorage.setItem('fahim_cookie_ok', '1');
+      } catch {
+        // Ignore storage errors
+      }
+    });
+    cookieDecline?.addEventListener('click', () => {
+      cookieBanner.hidden = true;
+      try {
+        localStorage.setItem('fahim_cookie_ok', 'declined');
+        sessionStorage.removeItem('fahim_utm');
       } catch {
         // Ignore storage errors
       }
@@ -261,6 +271,7 @@ function initEnhancements() {
     const email = document.getElementById('inq-email')?.value.trim() || '';
     const msg = document.getElementById('inq-msg')?.value.trim() || '';
     const pass = pwInput?.value.trim() || '';
+    const consent = document.getElementById('inq-consent')?.checked || false;
 
     if (!name || !email || !msg) {
       if (formError) {
@@ -272,6 +283,13 @@ function initEnhancements() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       if (formError) {
         formError.textContent = 'Please enter a valid email address.';
+        formError.hidden = false;
+      }
+      return;
+    }
+    if (!consent) {
+      if (formError) {
+        formError.textContent = 'Please confirm the Privacy Policy and age (13+) consent.';
         formError.hidden = false;
       }
       return;

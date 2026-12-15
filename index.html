@@ -440,7 +440,20 @@
           </div>
 
           <p class="contact-signature">Fahim Shariar</p>
-          <p class="last-updated">Last updated: <time datetime="2026-12-15">December 15, 2026</time></p>
+          <p class="last-updated">
+            Fahim Shariar · Software &amp; AI Development · Rangpur, Bangladesh · +880 1407-334906 · Last updated: <time datetime="2026-12-15">December 15, 2026</time>
+          </p>
+          <nav class="legal-links" aria-label="Legal">
+            <a href="/privacy" data-cursor="link">Privacy Policy</a>
+            <span aria-hidden="true">·</span>
+            <a href="/terms" data-cursor="link">Terms</a>
+            <span aria-hidden="true">·</span>
+            <a href="/cookies" data-cursor="link">Cookies</a>
+            <span aria-hidden="true">·</span>
+            <a href="/refund-policy" data-cursor="link">Refund Policy</a>
+            <span aria-hidden="true">·</span>
+            <a href="/data-deletion" data-cursor="link">Data Deletion</a>
+          </nav>
         </div>
       </section>
     </main>
@@ -453,9 +466,13 @@
 
     <!-- Simple cookie / storage banner -->
     <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie notice" hidden>
-      <p>This site uses local storage only to remember your theme and notice preference—no ad trackers.</p>
+      <p>
+        We use strictly necessary browser storage for theme and notice preferences—no ad trackers.
+        <a href="/cookies" data-cursor="link">Cookie Policy</a>
+      </p>
       <div class="cookie-actions">
-        <button type="button" id="cookie-accept-btn" class="micro-btn" data-cursor="link">Got it</button>
+        <button type="button" id="cookie-decline-btn" class="btn-outline cookie-btn" data-cursor="link">Decline</button>
+        <button type="button" id="cookie-accept-btn" class="micro-btn" data-cursor="link">Accept</button>
       </div>
     </div>
 
@@ -497,6 +514,13 @@
               <input type="password" id="inq-pass" class="modal-input" placeholder="Optional NDA / reference code" />
               <button type="button" id="pw-toggle-btn" class="pw-toggle" aria-label="Show passphrase" aria-pressed="false" data-cursor="link">Show</button>
             </div>
+          </label>
+
+          <label class="form-consent">
+            <input type="checkbox" id="inq-consent" required />
+            <span>
+              I agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and confirm I am 13+ (or have parental consent).
+            </span>
           </label>
 
           <div id="form-error" class="form-alert form-error" role="alert" hidden></div>
