@@ -4,13 +4,16 @@ Interactive Cursor Tracker Portfolio for **Fahim Shariar** — Software Engineer
 
 - **Live Site:** https://fahim-cursor-portfolio.vercel.app
 - **Repository:** https://github.com/Safin313-REBORN/Fahim-s-portfolio
+- **Fahim Shariar — GitHub:** https://github.com/Fahim-maxxxx
+- **Fahim Shariar — LinkedIn:** https://www.linkedin.com/in/fahim-shariar-6676b6381/
+- **Email:** fahimshariar557@gmail.com
 
 ## Architecture
 
 Static client-side **Vite** application (no framework, no backend, no database):
 
 - [index.html](index.html) — Semantic sections (`Hero`, `About`, `Skills`, `Work`, `Experience`, `Contact`), Open Graph / Twitter preview metadata, and static contact/project links.
-- [src/style.css](src/style.css) — Design tokens (`#E39E17` turmeric wall, `#F6EEDF` cream, `#2A1C15` ink, `#7C4B00` ochre), custom cursor, GSAP scroll layout, and responsive mobile rules (`@media (max-width: 768px)`, `@media (pointer: coarse)`).
+- [src/style.css](src/style.css) — Design tokens (`#E39E17` turmeric wall, `#F6EEDF` cream, `#2A1C15` ink, `#6B3F00` ochre), custom cursor, GSAP scroll layout, and responsive mobile rules (`@media (max-width: 768px)`, `@media (pointer: coarse)`).
 - [src/trackerMath.js](src/trackerMath.js) — Pure angle normalization, shortest-path diff, and `0.5°` (720-entry) lookup table builder.
 - [src/tracker.js](src/tracker.js) — Preloads & decodes all WebP frames, draws one frame per tick on `#hero-canvas` and zoomed `#contact-canvas`, handles `12%` center lock, `40 fps` upper-half spoke playback, idle look-around, scroll-down gaze, and `prefers-reduced-motion`.
 - [src/main.js](src/main.js) — Fontsource typography (`Bricolage Grotesque`, `Familjen Grotesk`, `Dancing Script`), Lenis smooth scroll, GSAP + ScrollTrigger choreography, custom cursor, and interactive project micro-UIs.
