@@ -84,8 +84,8 @@ export async function createCursorTracker({
 
   function getHeroFaceScreenPos() {
     const rect = heroCanvas.getBoundingClientRect();
-    // Hero portrait is nudged slightly right (+8% of width) so bottom-left text has breathing room
-    const nudgeX = rect.width * 0.08;
+    // Hero portrait is nudged slightly right on desktop, centered on mobile
+    const nudgeX = rect.width * (window.innerWidth <= 768 ? 0 : 0.08);
     const imgAspect = centerImg.naturalWidth / centerImg.naturalHeight;
     const boxAspect = rect.width / rect.height;
     let drawW, drawH, drawX, drawY;
@@ -249,7 +249,9 @@ export async function createCursorTracker({
       }
     }
 
-    drawCover(heroCanvas, chosenImg, { nudgeXRatio: 0.08, zoom: 1 });
+    const heroNudge = window.innerWidth <= 768 ? 0 : 0.08;
+    const heroZoom = window.innerWidth <= 768 ? 0.92 : 1;
+    drawCover(heroCanvas, chosenImg, { nudgeXRatio: heroNudge, zoom: heroZoom });
     drawCover(contactCanvas, chosenImg, { nudgeXRatio: 0, zoom: 2.35 });
     return chosenLabel;
   }

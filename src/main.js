@@ -474,70 +474,123 @@ function initScrollAnimations(tracker) {
     return;
   }
 
-  // Lenis smooth scroll synced with GSAP ScrollTrigger
-  const lenis = new Lenis({
-    duration: 1.15,
-    smoothWheel: true,
-  });
-  activeLenis = lenis;
+  const isDesktop = window.matchMedia('(min-width: 769px)').matches;
 
-  lenis.on('scroll', () => {
-    ScrollTrigger.update();
-    if (window.scrollY > 4 && window.scrollY < window.innerHeight * 0.9) {
-      tracker.setHeroScrolling(true);
-    }
-  });
+  // Lenis smooth wheel on desktop; native touch scroll on mobile
+  if (isDesktop) {
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+    });
+    activeLenis = lenis;
 
-  gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-  });
-  gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', () => {
+      ScrollTrigger.update();
+      if (window.scrollY > 4 && window.scrollY < window.innerHeight * 0.9) {
+        tracker.setHeroScrolling(true);
+      }
+    });
 
-  // Smooth anchor navigation via Lenis
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (window.scrollY > 4 && window.scrollY < window.innerHeight * 0.85) {
+          tracker.setHeroScrolling(true);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Smooth anchor navigation
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
-      const target = document.querySelector(anchor.getAttribute('href'));
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target);
+        scrollToTarget(href);
       }
     });
   });
 
-  // 1. Hero pinned while cream About panel slides up over it
-  ScrollTrigger.create({
-    trigger: '#hero',
-    start: 'top top',
-    end: 'bottom top',
-    pin: true,
-    pinSpacing: false,
+  const mm = gsap.matchMedia();
+
+  // Desktop-only pinned choreography
+  mm.add('(min-width: 769px)', () => {
+    ScrollTrigger.create({
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      pin: true,
+      pinSpacing: false,
+    });
+
+    const wordEls = gsap.utils.toArray('.about-word');
+    if (wordEls.length) {
+      gsap.to(wordEls, {
+        opacity: 1,
+        stagger: 0.08,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top top',
+          end: '+=110%',
+          pin: true,
+          scrub: true,
+        },
+      });
+    }
+
+    const workTrack = document.getElementById('work-track');
+    if (workTrack) {
+      const getScrollDist = () => Math.max(0, workTrack.scrollWidth - window.innerWidth + 72);
+      gsap.to(workTrack, {
+        x: () => -getScrollDist(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#work',
+          start: 'top top',
+          end: () => `+=${getScrollDist()}`,
+          pin: true,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
   });
 
-  // 2. About statement: pinned, words fill in from faint to solid
-  const wordEls = gsap.utils.toArray('.about-word');
-  if (wordEls.length) {
-    gsap.to(wordEls, {
-      opacity: 1,
-      stagger: 0.08,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#about',
-        start: 'top top',
-        end: '+=110%',
-        pin: true,
-        scrub: true,
-      },
-    });
-  }
+  // Mobile-only non-pinned word reveal
+  mm.add('(max-width: 768px)', () => {
+    const wordEls = gsap.utils.toArray('.about-word');
+    if (wordEls.length) {
+      gsap.to(wordEls, {
+        opacity: 1,
+        stagger: 0.04,
+        duration: 0.4,
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 75%',
+          once: true,
+        },
+      });
+    }
+  });
 
-  // 3. Skills: 4 rows sliding in opposite directions
+  // Skills: 4 rows sliding in opposite directions
   gsap.utils.toArray('.skill-row').forEach((row) => {
     const dir = Number(row.dataset.dir || 1);
     gsap.fromTo(
       row,
-      { xPercent: dir > 0 ? -12 : 4 },
+      { xPercent: dir > 0 ? -10 : 4 },
       {
-        xPercent: dir > 0 ? 4 : -12,
+        xPercent: dir > 0 ? 4 : -10,
         ease: 'none',
         scrollTrigger: {
           trigger: '#skills',
@@ -549,60 +602,42 @@ function initScrollAnimations(tracker) {
     );
   });
 
-  // 4. Work: pinned horizontal pan across the 3 yellow cards
-  const workTrack = document.getElementById('work-track');
-  if (workTrack) {
-    const getScrollDist = () => Math.max(0, workTrack.scrollWidth - window.innerWidth + 72);
-    gsap.to(workTrack, {
-      x: () => -getScrollDist(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#work',
-        start: 'top top',
-        end: () => `+=${getScrollDist()}`,
-        pin: true,
-        scrub: 0.8,
-        invalidateOnRefresh: true,
-      },
-    });
-  }
-
-  // 5. Experience: self-drawing vertical line + rows sliding in
+  // Experience: self-drawing vertical line + rows sliding in
   gsap.to('#timeline-line', {
     height: '100%',
     ease: 'none',
     scrollTrigger: {
       trigger: '.timeline',
-      start: 'top 70%',
-      end: 'bottom 65%',
+      start: 'top 75%',
+      end: 'bottom 70%',
       scrub: true,
     },
   });
 
   gsap.utils.toArray('.timeline-row').forEach((row) => {
     gsap.from(row, {
-      x: -36,
+      x: -24,
       opacity: 0,
-      duration: 0.65,
+      duration: 0.55,
       ease: 'power2.out',
       scrollTrigger: {
         trigger: row,
-        start: 'top 82%',
-        toggleActions: 'play none none reverse',
+        start: 'top 88%',
+        once: true,
       },
     });
   });
 
-  // 6. Contact: round window pops in with a bounce
+  // Contact: round window pops in with a bounce
   gsap.to('#contact-window', {
     scale: 1,
     opacity: 1,
-    duration: 0.85,
+    duration: 0.75,
     ease: 'back.out(1.7)',
     scrollTrigger: {
       trigger: '#contact',
-      start: 'top 65%',
-      toggleActions: 'play none none reverse',
+      start: 'top 88%',
+      once: true,
     },
   });
 }
