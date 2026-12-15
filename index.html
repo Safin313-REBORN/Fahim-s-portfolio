@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fahim Shariar — Software Engineer & AI Product Builder</title>
+    <meta
+      name="description"
+      content="Portfolio of Fahim Shariar — Software Engineering student, AI product builder, and embedded systems developer in Rangpur, Bangladesh."
+    />
+  </head>
+  <body>
+    <!-- Preload curtain until all frames are decoded -->
+    <div id="loader" class="loader" aria-live="polite">
+      <div class="loader-inner">
+        <span class="loader-label">Loading frames…</span>
+        <div class="loader-bar"><div id="loader-fill" class="loader-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Top-left thin transparent pill menu (no blur) -->
+    <nav class="top-nav" aria-label="Primary">
+      <a href="#work" class="nav-pill" data-cursor="link">Work</a>
+      <a href="#about" class="nav-pill" data-cursor="link">About</a>
+      <a href="#contact" class="nav-pill" data-cursor="link">Contact</a>
+    </nav>
+
+    <main id="main-content">
+      <!-- HERO: pinned full-screen wall + portrait canvas -->
+      <section id="hero" class="hero" data-theme="yellow">
+        <canvas id="hero-canvas" class="hero-canvas" aria-label="Interactive portrait of Fahim Shariar"></canvas>
+
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Hi, I'm</p>
+          <h1 class="hero-name">Fahim Shariar</h1>
+          <p class="hero-bio">
+            Software Engineering student &amp; AI product builder in Rangpur, Bangladesh.
+            I craft accessible healthcare AI, autonomous Arduino robotics, and fast web systems
+            that remove friction for real people.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="/assets/Fahim_Shariar_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-solid"
+              data-cursor="link"
+            >
+              <span>Resume</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12L12 4M12 4H6M12 4v6" />
+                </svg>
+              </span>
+            </a>
+            <a href="#contact" class="btn-outline" data-cursor="link">Let's talk</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT: cream panel with rounded top corners sliding up over pinned hero -->
+      <section id="about" class="about-panel" data-theme="cream">
+        <div class="about-pin-inner">
+          <p class="section-tag">01 / ABOUT</p>
+          <p id="about-statement" class="about-statement">
+            Technology earns its place when it removes friction for real people—whether through
+            accessible healthcare AI, autonomous hardware, or resilient full-stack web craft.
+          </p>
+          <div class="about-meta">
+            <span>B.Sc. Software Engineering · Daffodil International University</span>
+            <span>Rangpur, Bangladesh</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS: four rows of huge words sliding in opposite directions -->
+      <section id="skills" class="skills-section" data-theme="cream">
+        <p class="section-tag skills-tag">02 / CAPABILITIES</p>
+        <div class="skills-marquee-wrap">
+          <div class="skill-row" data-dir="1">
+            <span>HTML5</span><span class="ochre">·</span><span>CSS3</span><span class="ochre">·</span><span>JAVASCRIPT</span><span class="ochre">·</span><span>REACT</span><span class="ochre">·</span><span>NODE.JS</span><span class="ochre">·</span><span>HTML5</span><span class="ochre">·</span><span>CSS3</span><span class="ochre">·</span><span>JAVASCRIPT</span>
+          </div>
+          <div class="skill-row" data-dir="-1">
+            <span>ARDUINO UNO</span><span class="ochre">·</span><span>ESP32-CAM</span><span class="ochre">·</span><span>C / C++</span><span class="ochre">·</span><span>HC-SR04</span><span class="ochre">·</span><span>L298N</span><span class="ochre">·</span><span>ARDUINO UNO</span><span class="ochre">·</span><span>ESP32-CAM</span>
+          </div>
+          <div class="skill-row" data-dir="1">
+            <span>SIGN LANGUAGE AI</span><span class="ochre">·</span><span>UEB BRAILLE</span><span class="ochre">·</span><span>SPEECH TO TEXT</span><span class="ochre">·</span><span>FIGMA</span><span class="ochre">·</span><span>SIGN LANGUAGE AI</span><span class="ochre">·</span><span>UEB BRAILLE</span>
+          </div>
+          <div class="skill-row" data-dir="-1">
+            <span>PYTHON</span><span class="ochre">·</span><span>GIT &amp; GITHUB</span><span class="ochre">·</span><span>SEO &amp; GROWTH</span><span class="ochre">·</span><span>UBUNTU LINUX</span><span class="ochre">·</span><span>PYTHON</span><span class="ochre">·</span><span>GIT &amp; GITHUB</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK: pinned horizontal pan through 3 yellow project cards with working HTML micro-UIs -->
+      <section id="work" class="work-section" data-theme="cream">
+        <div class="work-header">
+          <p class="section-tag">03 / SELECTED WORK</p>
+          <h2 class="work-heading">Three builds, zero fluff.</h2>
+        </div>
+
+        <div id="work-track" class="work-track">
+          <!-- Project 1: Transify Care -->
+          <article class="project-card" data-theme="yellow">
+            <div class="card-top">
+              <div>
+                <span class="card-meta">Lead Builder &amp; UI/UX · 2026</span>
+                <h3 class="card-title">Transify Care</h3>
+                <p class="card-desc">
+                  Healthcare accessibility suite translating sign-language gestures, UEB Grade 1 Braille, and live speech in real time.
+                </p>
+              </div>
+              <span class="card-stack">Sign AI · UEB Braille · Figma · Web</span>
+            </div>
+
+            <!-- Working HTML micro-UI: Modality switcher + live translation preview -->
+            <div class="micro-ui" id="ui-transify">
+              <div class="micro-tabs" role="tablist" aria-label="Transify Care modalities">
+                <button type="button" class="micro-tab is-active" data-mode="sign" data-cursor="link">Sign → Text</button>
+                <button type="button" class="micro-tab" data-mode="braille" data-cursor="link">UEB Braille</button>
+                <button type="button" class="micro-tab" data-mode="speech" data-cursor="link">Speech ↔ Text</button>
+              </div>
+              <div class="micro-readout">
+                <span class="micro-badge" id="transify-badge">LIVE GESTURE STREAM</span>
+                <p class="micro-output" id="transify-output">“Need a prescription refill for blood pressure.”</p>
+                <div class="micro-progress-row">
+                  <span>Confidence</span>
+                  <div class="micro-bar"><div class="micro-bar-fill" id="transify-bar" style="width: 94%"></div></div>
+                  <span id="transify-pct">94%</span>
+                </div>
+              </div>
+              <div class="card-links">
+                <a href="https://transify20-production.up.railway.app" target="_blank" rel="noopener noreferrer" data-cursor="link">Live App ↗</a>
+                <a href="https://github.com/Safin313-REBORN/Transify_2.0" target="_blank" rel="noopener noreferrer" data-cursor="link">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Autonomous Rescue Rover -->
+          <article class="project-card" data-theme="yellow">
+            <div class="card-top">
+              <div>
+                <span class="card-meta">Embedded Engineer · 2025</span>
+                <h3 class="card-title">Autonomous Rescue Rover</h3>
+                <p class="card-desc">
+                  Multi-sensor Arduino &amp; ESP32-CAM rover for obstacle avoidance, human detection, and live rescue telemetry.
+                </p>
+              </div>
+              <span class="card-stack">C/C++ · Arduino Uno · ESP32-CAM · HC-SR04</span>
+            </div>
+
+            <!-- Working HTML micro-UI: Interactive 4-stage sensor pipeline -->
+            <div class="micro-ui" id="ui-rover">
+              <div class="rover-list" id="rover-list">
+                <div class="rover-row" data-step="0">
+                  <span class="rover-dot"></span>
+                  <span class="rover-name">HC-SR04 Ultrasonic Sweep</span>
+                  <span class="rover-val">142 cm clear</span>
+                </div>
+                <div class="rover-row" data-step="1">
+                  <span class="rover-dot"></span>
+                  <span class="rover-name">PIR Human Detection</span>
+                  <span class="rover-val">Signal Ready</span>
+                </div>
+                <div class="rover-row" data-step="2">
+                  <span class="rover-dot"></span>
+                  <span class="rover-name">DHT11 Ambient Telemetry</span>
+                  <span class="rover-val">26.4 °C · 58%</span>
+                </div>
+                <div class="rover-row" data-step="3">
+                  <span class="rover-dot"></span>
+                  <span class="rover-name">ESP32-CAM MJPEG Stream</span>
+                  <span class="rover-val">30 fps live</span>
+                </div>
+              </div>
+              <div class="rover-controls">
+                <button type="button" id="rover-run-btn" class="micro-btn" data-cursor="link">Run Sweep Cycle</button>
+                <span class="micro-status" id="rover-status">Idle — deterministic O(1) loop</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Tour Planner BD -->
+          <article class="project-card" data-theme="yellow">
+            <div class="card-top">
+              <div>
+                <span class="card-meta">CMO &amp; Web Developer · 2024–2025</span>
+                <h3 class="card-title">Tour Planner BD</h3>
+                <p class="card-desc">
+                  Responsive travel web platform with technical SEO, package discovery, and conversion-focused campaign funnels.
+                </p>
+              </div>
+              <span class="card-stack">HTML5 · CSS3 · JavaScript · Technical SEO</span>
+            </div>
+
+            <!-- Working HTML micro-UI: Package filter & SEO metrics -->
+            <div class="micro-ui" id="ui-tour">
+              <div class="micro-tabs">
+                <button type="button" class="micro-tab is-active" data-region="all" data-cursor="link">All Routes</button>
+                <button type="button" class="micro-tab" data-region="hills" data-cursor="link">Hills</button>
+                <button type="button" class="micro-tab" data-region="coast" data-cursor="link">Coast</button>
+              </div>
+              <div class="tour-bars" id="tour-bars">
+                <div class="tour-item" data-cat="hills">
+                  <div class="tour-label"><span>Sajek Valley · 3D/2N</span><span>98% booked</span></div>
+                  <div class="micro-bar"><div class="micro-bar-fill" style="width: 98%"></div></div>
+                </div>
+                <div class="tour-item" data-cat="coast">
+                  <div class="tour-label"><span>Saint Martin · 4D/3N</span><span>86% booked</span></div>
+                  <div class="micro-bar"><div class="micro-bar-fill" style="width: 86%"></div></div>
+                </div>
+                <div class="tour-item" data-cat="hills">
+                  <div class="tour-label"><span>Bandarban Trail · 2D/1N</span><span>79% booked</span></div>
+                  <div class="micro-bar"><div class="micro-bar-fill" style="width: 79%"></div></div>
+                </div>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/Fahim-maxxxx" target="_blank" rel="noopener noreferrer" data-cursor="link">GitHub Profile ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE: self-drawing timeline -->
+      <section id="experience" class="experience-section" data-theme="cream">
+        <p class="section-tag">04 / EXPERIENCE &amp; JOURNEY</p>
+        <h2 class="exp-heading">Where I've built &amp; led</h2>
+
+        <div class="timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div id="timeline-line" class="timeline-line"></div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="tl-year">2026</span>
+            <div class="tl-body">
+              <h3>AI Product Builder — Transify Care</h3>
+              <p class="tl-org">AI Builders Congress · HealthSphere AI: CareAnywhere</p>
+              <p class="tl-desc">Built a multimodal accessibility platform uniting sign-language gestures, UEB Grade 1 Braille, and speech conversion.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="tl-year">2025</span>
+            <div class="tl-body">
+              <h3>Embedded Systems Developer</h3>
+              <p class="tl-org">Embedded Systems Lab — Daffodil International University</p>
+              <p class="tl-desc">Prototyped an autonomous rescue rover with HC-SR04 ultrasonic scanning, PIR human detection, and ESP32-CAM live streaming.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="tl-year">2024–25</span>
+            <div class="tl-body">
+              <h3>Chief Marketing Officer &amp; Web Developer</h3>
+              <p class="tl-org">Tour Planner BD</p>
+              <p class="tl-desc">Led digital marketing campaigns and built &amp; maintained the responsive company website with HTML, CSS, JavaScript, and SEO.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="tl-year">2023–24</span>
+            <div class="tl-body">
+              <h3>Senior Marketing Officer</h3>
+              <p class="tl-org">PleasureTripBD.com</p>
+              <p class="tl-desc">Planned and executed digital advertising campaigns for travel packages, managed social channels, and grew customer engagement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT: 100vh ending with round window canvas + email + links + script name -->
+      <section id="contact" class="contact-section" data-theme="yellow">
+        <div class="contact-inner">
+          <div id="contact-window" class="contact-window">
+            <canvas id="contact-canvas" class="contact-canvas" aria-label="Zoomed interactive portrait of Fahim Shariar"></canvas>
+          </div>
+
+          <p class="contact-kicker">Let's build something useful</p>
+          <a href="mailto:fahimshariar557@gmail.com" class="contact-email" data-cursor="link">
+            fahimshariar557@gmail.com
+          </a>
+
+          <div class="contact-links">
+            <a href="https://github.com/Fahim-maxxxx" target="_blank" rel="noopener noreferrer" data-cursor="link">GitHub</a>
+            <span>·</span>
+            <a href="https://www.linkedin.com/in/fahim-shariar-6676b6381/" target="_blank" rel="noopener noreferrer" data-cursor="link">LinkedIn</a>
+            <span>·</span>
+            <a href="https://transify20-production.up.railway.app" target="_blank" rel="noopener noreferrer" data-cursor="link">Transify Live</a>
+            <span>·</span>
+            <a href="/assets/Fahim_Shariar_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="link">Resume PDF</a>
+          </div>
+
+          <p class="contact-signature">Fahim Shariar</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
