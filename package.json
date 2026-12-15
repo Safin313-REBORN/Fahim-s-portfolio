@@ -1,7 +1,8 @@
 {
   "name": "fahim-cursor-portfolio",
   "version": "1.0.0",
-  "description": "",
+  "type": "module",
+  "description": "Interactive Cursor Tracker Portfolio for Fahim Shariar",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
