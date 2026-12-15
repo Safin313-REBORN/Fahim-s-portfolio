@@ -1,0 +1,19 @@
+# Fahim Shariar — Portfolio
+
+> Interactive developer portfolio of Fahim Shariar, Software Engineering undergraduate, AI product builder, and embedded systems developer based in Rangpur, Bangladesh.
+
+## Overview
+- **Live URL:** https://fahim-cursor-portfolio.vercel.app/
+- **Repository:** https://github.com/Safin313-REBORN/Fahim-s-portfolio
+- **Email:** fahimshariar557@gmail.com
+- **Resume:** https://fahim-cursor-portfolio.vercel.app/assets/Fahim_Shariar_Resume.pdf
+
+## Selected Projects
+- **Transify Care (2026):** Healthcare accessibility suite translating sign-language gestures, UEB Grade 1 Braille, and speech in real time. Live: https://transify20-production.up.railway.app
+- **Autonomous Rescue Rover (2025):** Multi-sensor Arduino Uno & ESP32-CAM rover with HC-SR04 ultrasonic obstacle avoidance, PIR human detection, and DHT11 telemetry.
+- **Tour Planner BD (2024–2025):** Responsive travel web platform with technical SEO and campaign funnels.
+
+## Skills
+- **Web:** HTML5, CSS3, JavaScript, React, Node.js, Technical SEO
+- **Embedded:** C/C++, Arduino Uno, ESP32-CAM, HC-SR04, PIR, DHT11, L298N
+- **AI & Tools:** Sign Language AI, UEB Braille, Python, Figma, Git & GitHub, Ubuntu Linux

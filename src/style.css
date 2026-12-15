@@ -452,6 +452,25 @@ body.is-loaded .hero-copy {
   width: 100%;
 }
 
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ochre);
+  margin-bottom: 18px;
+}
+
+.breadcrumbs a {
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
 .section-tag {
   font-family: var(--font-body);
   font-size: 13px;
