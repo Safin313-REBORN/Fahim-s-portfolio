@@ -149,11 +149,19 @@ function initMicroUIs() {
 }
 
 function initScrollAnimations(tracker) {
-  // Split About statement into word spans
+  // Split About statement into word spans without innerHTML
   const statement = document.getElementById('about-statement');
   if (statement) {
     const words = statement.textContent.trim().split(/\s+/);
-    statement.innerHTML = words.map((w) => `<span class="about-word">${w}</span>`).join(' ');
+    const frag = document.createDocumentFragment();
+    words.forEach((w, idx) => {
+      if (idx > 0) frag.appendChild(document.createTextNode(' '));
+      const span = document.createElement('span');
+      span.className = 'about-word';
+      span.textContent = w;
+      frag.appendChild(span);
+    });
+    statement.replaceChildren(frag);
   }
 
   if (prefersReducedMotion) {
@@ -320,4 +328,6 @@ async function boot() {
 
 boot().catch((err) => {
   console.error('Portfolio boot error:', err);
+  const loader = document.getElementById('loader');
+  if (loader) loader.classList.add('is-done');
 });

@@ -3,19 +3,13 @@
  * Never plays or seeks a <video>; draws exactly ONE decoded WebP still per tick.
  */
 
+import { buildAngleLut, normalizeAngle, shortestAngleDiff } from './trackerMath.js';
+
 const EASE_PER_60FPS = 0.16;
 const MAX_DEG_PER_SEC = 420;
 const IDLE_DEG_PER_SEC = 26;
 const SPOKE_FPS = 40;
 const CENTER_RADIUS_RATIO = 0.12;
-
-function normalizeAngle(deg) {
-  return ((deg % 360) + 360) % 360;
-}
-
-function shortestAngleDiff(fromDeg, toDeg) {
-  return ((toDeg - fromDeg + 540) % 360) - 180;
-}
 
 export async function createCursorTracker({
   heroCanvas,
@@ -63,20 +57,7 @@ export async function createCursorTracker({
   );
 
   // Build 0.5-degree lookup table (720 entries)
-  const lut = new Array(720);
-  for (let i = 0; i < 720; i++) {
-    const queryAngle = i * 0.5;
-    let bestIdx = 0;
-    let bestDist = Infinity;
-    for (let j = 0; j < manifest.frames.length; j++) {
-      const d = Math.abs(shortestAngleDiff(queryAngle, manifest.frames[j].angle));
-      if (d < bestDist) {
-        bestDist = d;
-        bestIdx = j;
-      }
-    }
-    lut[i] = bestIdx;
-  }
+  const lut = buildAngleLut(manifest.frames);
 
   const centerImg = imageMap.get(manifest.center);
   const circleImgs = manifest.frames.map((f) => imageMap.get(f.file));
