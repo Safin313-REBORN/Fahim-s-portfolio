@@ -1,6 +1,6 @@
 # Fahim Shariar — Portfolio
 
-> Interactive developer portfolio of Fahim Shariar, Software Engineering undergraduate, AI product builder, and embedded systems developer based in Rangpur, Bangladesh.
+> Interactive developer portfolio of Fahim Shariar, Software Engineering undergraduate at Daffodil International University (Dhaka), AI product builder, and embedded systems developer from Rangpur, Bangladesh.
 
 ## Overview
 - **Live URL:** https://fahim-cursor-portfolio.vercel.app/

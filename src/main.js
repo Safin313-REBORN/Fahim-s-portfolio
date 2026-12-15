@@ -198,7 +198,7 @@ function initEnhancements() {
   // 8. Site search
   const searchIndex = [
     { label: 'Hero — Fahim Shariar', target: '#hero', keys: 'home intro bio resume' },
-    { label: 'About — Philosophy & University', target: '#about', keys: 'about daffodil rangpur software engineering' },
+    { label: 'About — Philosophy & University', target: '#about', keys: 'about daffodil diu dhaka rangpur software engineering' },
     { label: 'Skills — HTML, JS, React, Arduino, Python', target: '#skills', keys: 'skills html css javascript react node arduino esp32 c++ python figma seo' },
     { label: 'Work — Transify Care (Healthcare AI)', target: '#work', keys: 'work project transify care sign language braille speech' },
     { label: 'Work — Autonomous Rescue Rover', target: '#work', keys: 'work project rover arduino esp32 ultrasonic pir dht11' },
