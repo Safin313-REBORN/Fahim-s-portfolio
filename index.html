@@ -28,6 +28,11 @@
     <link rel="canonical" href="https://fahim-cursor-portfolio.vercel.app/" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- Scroll progress bar -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
     <!-- Preload curtain until all frames are decoded -->
     <div id="loader" class="loader" aria-live="polite">
       <div class="loader-inner">
@@ -40,12 +45,35 @@
     <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
     <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
 
-    <!-- Top-left thin transparent pill menu (no blur) -->
-    <nav class="top-nav" aria-label="Primary">
-      <a href="#work" class="nav-pill" data-cursor="link">Work</a>
-      <a href="#about" class="nav-pill" data-cursor="link">About</a>
-      <a href="#contact" class="nav-pill" data-cursor="link">Contact</a>
-    </nav>
+    <!-- Sticky header -->
+    <header class="site-header" id="site-header">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#work" class="nav-pill" data-cursor="link">Work</a>
+        <a href="#about" class="nav-pill" data-cursor="link">About</a>
+        <a href="#faq" class="nav-pill" data-cursor="link">FAQ</a>
+        <a href="#contact" class="nav-pill" data-cursor="link">Contact</a>
+        <button type="button" id="search-open-btn" class="nav-icon-btn" aria-label="Search site" title="Search (Ctrl+K)" data-cursor="link">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="theme-toggle-btn" class="nav-icon-btn" aria-label="Toggle dark mode" aria-pressed="false" data-cursor="link">
+          <span class="theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="nav-icon-btn mobile-only" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" data-cursor="link">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+        </button>
+      </nav>
+
+      <!-- Mobile navigation drawer -->
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <a href="#work" class="mobile-link">Work</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#experience" class="mobile-link">Experience</a>
+        <a href="#faq" class="mobile-link">FAQ</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </div>
+    </header>
 
     <main id="main-content">
       <!-- HERO: pinned full-screen wall + portrait canvas -->
@@ -75,12 +103,12 @@
                 </svg>
               </span>
             </a>
-            <a href="#contact" class="btn-outline" data-cursor="link">Let's talk</a>
+            <button type="button" id="hero-talk-btn" class="btn-outline" data-cursor="link">Let's talk</button>
           </div>
         </div>
       </section>
 
-      <!-- ABOUT: cream panel with rounded top corners sliding up over pinned hero -->
+      <!-- ABOUT: cream panel with rounded top corners -->
       <section id="about" class="about-panel" data-theme="cream">
         <div class="about-pin-inner">
           <p class="section-tag">01 / ABOUT</p>
@@ -114,7 +142,7 @@
         </div>
       </section>
 
-      <!-- WORK: pinned horizontal pan through 3 yellow project cards with working HTML micro-UIs -->
+      <!-- WORK: pinned horizontal pan through 3 yellow project cards -->
       <section id="work" class="work-section" data-theme="cream">
         <div class="work-header">
           <p class="section-tag">03 / SELECTED WORK</p>
@@ -122,7 +150,6 @@
         </div>
 
         <div id="work-track" class="work-track">
-          <!-- Project 1: Transify Care -->
           <article class="project-card" data-theme="yellow">
             <div class="card-top">
               <div>
@@ -135,7 +162,6 @@
               <span class="card-stack">Sign AI · UEB Braille · Figma · Web</span>
             </div>
 
-            <!-- Working HTML micro-UI: Modality switcher + live translation preview -->
             <div class="micro-ui" id="ui-transify">
               <div class="micro-tabs" role="tablist" aria-label="Transify Care modalities">
                 <button type="button" class="micro-tab is-active" data-mode="sign" data-cursor="link">Sign → Text</button>
@@ -158,7 +184,6 @@
             </div>
           </article>
 
-          <!-- Project 2: Autonomous Rescue Rover -->
           <article class="project-card" data-theme="yellow">
             <div class="card-top">
               <div>
@@ -171,7 +196,6 @@
               <span class="card-stack">C/C++ · Arduino Uno · ESP32-CAM · HC-SR04</span>
             </div>
 
-            <!-- Working HTML micro-UI: Interactive 4-stage sensor pipeline -->
             <div class="micro-ui" id="ui-rover">
               <div class="rover-list" id="rover-list">
                 <div class="rover-row" data-step="0">
@@ -202,7 +226,6 @@
             </div>
           </article>
 
-          <!-- Project 3: Tour Planner BD -->
           <article class="project-card" data-theme="yellow">
             <div class="card-top">
               <div>
@@ -215,7 +238,6 @@
               <span class="card-stack">HTML5 · CSS3 · JavaScript · Technical SEO</span>
             </div>
 
-            <!-- Working HTML micro-UI: Package filter & SEO metrics -->
             <div class="micro-ui" id="ui-tour">
               <div class="micro-tabs">
                 <button type="button" class="micro-tab is-active" data-region="all" data-cursor="link">All Routes</button>
@@ -292,7 +314,45 @@
         </div>
       </section>
 
-      <!-- CONTACT: 100vh ending with round window canvas + email + links + script name -->
+      <!-- FAQ: expandable accordion -->
+      <section id="faq" class="faq-section" data-theme="cream">
+        <p class="section-tag">05 / FAQ</p>
+        <h2 class="exp-heading">Quick answers</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" data-cursor="link">
+              <span>Are you available for internships or freelance builds?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Yes — I'm open to software engineering internships, frontend/UI builds, and accessibility-focused AI or embedded prototyping collaborations.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" data-cursor="link">
+              <span>How does the portrait cursor tracker work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>It never plays a video in the browser. It preloads decoded WebP stills, maps the cursor angle through a 0.5° lookup table with shortest-path easing, and draws one frame per tick.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" data-cursor="link">
+              <span>What stack do you use most?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>HTML5, CSS3, JavaScript, React, Node.js, Python, and C/C++ for Arduino Uno and ESP32-CAM hardware systems.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT: 100vh ending with round window canvas + email + copy + links + script name -->
       <section id="contact" class="contact-section" data-theme="yellow">
         <div class="contact-inner">
           <div id="contact-window" class="contact-window">
@@ -300,9 +360,14 @@
           </div>
 
           <p class="contact-kicker">Let's build something useful</p>
-          <a href="mailto:fahimshariar557@gmail.com" class="contact-email" data-cursor="link">
-            fahimshariar557@gmail.com
-          </a>
+          <div class="contact-email-row">
+            <a href="mailto:fahimshariar557@gmail.com" class="contact-email" data-cursor="link">
+              fahimshariar557@gmail.com
+            </a>
+            <button type="button" id="copy-email-btn" class="copy-btn" data-copy="fahimshariar557@gmail.com" data-cursor="link">
+              Copy
+            </button>
+          </div>
 
           <div class="contact-links">
             <a href="https://wa.me/8801407334906" target="_blank" rel="noopener noreferrer" data-cursor="link">WhatsApp</a>
@@ -317,9 +382,87 @@
           </div>
 
           <p class="contact-signature">Fahim Shariar</p>
+          <p class="last-updated">Last updated: <time datetime="2026-12-15">December 15, 2026</time></p>
         </div>
       </section>
     </main>
+
+    <!-- Floating contact & Back-to-top buttons -->
+    <div class="floating-controls">
+      <button type="button" id="back-to-top" class="float-btn float-top" aria-label="Back to top" hidden data-cursor="link">↑</button>
+      <button type="button" id="floating-contact-btn" class="float-btn float-contact" data-cursor="link">Message Fahim</button>
+    </div>
+
+    <!-- Simple cookie / storage banner -->
+    <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie notice" hidden>
+      <p>This site uses local storage only to remember your theme and notice preference—no ad trackers.</p>
+      <div class="cookie-actions">
+        <button type="button" id="cookie-accept-btn" class="micro-btn" data-cursor="link">Got it</button>
+      </div>
+    </div>
+
+    <!-- Site Search Modal -->
+    <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="search-title">Search Portfolio</h2>
+          <button type="button" class="modal-close" data-close-modal="search-modal" aria-label="Close search" data-cursor="link">✕</button>
+        </div>
+        <input type="search" id="site-search-input" class="modal-input" placeholder="Search projects, skills, experience, FAQ…" autocomplete="off" />
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+    </div>
+
+    <!-- Contact Inquiry Modal (with Password visibility toggle, error/success states, and confirmation modal) -->
+    <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="contact-modal-title">Send a Message</h2>
+          <button type="button" class="modal-close" data-close-modal="contact-modal" aria-label="Close contact form" data-cursor="link">✕</button>
+        </div>
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <label class="form-field">
+            <span>Your Name</span>
+            <input type="text" id="inq-name" class="modal-input" placeholder="Alex Rivera" required />
+          </label>
+          <label class="form-field">
+            <span>Your Email</span>
+            <input type="email" id="inq-email" class="modal-input" placeholder="alex@example.com" required />
+          </label>
+          <label class="form-field">
+            <span>Message</span>
+            <textarea id="inq-msg" class="modal-input" rows="3" placeholder="Tell me about your project or role…" required></textarea>
+          </label>
+          <label class="form-field">
+            <span>Optional Private Passphrase</span>
+            <div class="pw-wrap">
+              <input type="password" id="inq-pass" class="modal-input" placeholder="Optional NDA / reference code" />
+              <button type="button" id="pw-toggle-btn" class="pw-toggle" aria-label="Show passphrase" aria-pressed="false" data-cursor="link">Show</button>
+            </div>
+          </label>
+
+          <div id="form-error" class="form-alert form-error" role="alert" hidden></div>
+          <div id="form-success" class="form-alert form-success" role="status" hidden></div>
+
+          <button type="submit" class="btn-solid modal-submit" data-cursor="link">Continue to Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="modal-card modal-card-sm">
+        <div class="modal-head">
+          <h2 id="confirm-title">Confirm &amp; Open Email</h2>
+          <button type="button" class="modal-close" data-close-modal="confirm-modal" aria-label="Cancel" data-cursor="link">✕</button>
+        </div>
+        <p class="confirm-text" id="confirm-summary">Ready to open your email app addressed to fahimshariar557@gmail.com?</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-outline" data-close-modal="confirm-modal" data-cursor="link">Cancel</button>
+          <button type="button" id="confirm-send-btn" class="btn-solid" data-cursor="link">Confirm &amp; Send</button>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
