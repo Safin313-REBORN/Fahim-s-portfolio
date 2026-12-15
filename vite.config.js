@@ -3,12 +3,11 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   build: {
     sourcemap: false,
-    minify: 'esbuild',
     rollupOptions: {
       output: {
-        manualChunks: {
-          gsap: ['gsap'],
-          lenis: ['lenis'],
+        manualChunks(id) {
+          if (id.includes('node_modules/gsap')) return 'gsap';
+          if (id.includes('node_modules/lenis')) return 'lenis';
         },
       },
     },
