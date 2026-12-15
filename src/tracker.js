@@ -290,6 +290,7 @@ export async function createCursorTracker({
   }
 
   window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerdown', onPointerMove, { passive: true });
 
   // Animation loop
   let rafId = 0;
@@ -316,6 +317,7 @@ export async function createCursorTracker({
     destroy() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerMove);
     },
   };
 }
